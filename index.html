@@ -920,6 +920,98 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
 .com-gr label{display:flex;gap:6px;align-items:center;font-size:12px;text-transform:none;letter-spacing:0;font-family:inherit;color:#0d1f35;}
 .modal textarea{width:100%;border:1px solid #c8d4e0;border-radius:4px;padding:8px;font-family:inherit;font-size:13px;color:#0d1f35;resize:vertical;}
 @media (max-width:760px){.com-exp-grid{grid-template-columns:1fr!important;}}
+/* v2.42.0 — Calculadora de descuentos (solo administrador) */
+.calc-mes{font-family:var(--mono);font-size:12px;color:#0d1f35;min-width:150px;text-align:center;font-weight:500;}
+.calc-tabs{display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid #c8d4e0;margin-bottom:14px;flex-wrap:wrap;}
+.calc-tab{background:none;border:none;border-bottom:2px solid transparent;padding:8px 14px;font-family:var(--sans);font-size:13px;color:#4e6c8a;cursor:pointer;margin-bottom:-1px;}
+.calc-tab:hover{color:#0d1f35;}
+.calc-tab.on{color:#0d1f35;border-bottom-color:#1a5cbf;font-weight:600;}
+.calc-estado{margin-left:auto;font-family:var(--mono);font-size:10px;color:#4e6c8a;padding:0 4px 8px;}
+.calc-estado.ok{color:#0a6a40;}.calc-estado.err{color:#b42318;}
+.calc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px;}
+.calc-kpi{background:#fff;border:1px solid #c8d4e0;border-radius:var(--r);padding:12px 14px;}
+.calc-kpi .l{font-family:var(--mono);font-size:9px;color:#4e6c8a;text-transform:uppercase;letter-spacing:.6px;}
+.calc-kpi .v{font-family:var(--mono);font-size:17px;color:#0d1f35;margin-top:4px;font-variant-numeric:tabular-nums;}
+.calc-kpi.neto .v{color:#0a6a40;}
+.calc-wrap{overflow-x:auto;background:#fff;border:1px solid #c8d4e0;border-radius:var(--r);margin-bottom:14px;}
+.calc-tbl{width:100%;border-collapse:collapse;font-size:12px;color:#0d1f35;}
+.calc-tbl th{font-family:var(--mono);font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:#4e6c8a;text-align:left;padding:9px 10px;background:#f3f6fa;border-bottom:1px solid #c8d4e0;white-space:nowrap;}
+.calc-tbl td{padding:6px 10px;border-bottom:1px solid #e6edf4;white-space:nowrap;vertical-align:middle;}
+.calc-tbl .r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+.calc-tbl tr.sel td{background:#eef4fd;}
+.calc-tbl tfoot td{font-weight:600;background:#f3f6fa;border-top:1px solid #c8d4e0;border-bottom:none;}
+.calc-tbl td.neto{color:#0a6a40;font-weight:600;}
+.calc-tbl td.neg{color:#b42318;}
+.calc-nm{background:none;border:none;padding:0;font:inherit;color:#1a5cbf;cursor:pointer;text-align:left;}
+.calc-nm:hover{text-decoration:underline;}
+.calc-sm{display:block;font-family:var(--mono);font-size:9px;color:#8aa0b8;}
+.calc-in{width:130px;padding:5px 8px;border:1px solid #c8d4e0;border-radius:4px;font-family:var(--mono);font-size:12px;text-align:right;color:#0d1f35;background:#fffdf3;font-variant-numeric:tabular-nums;}
+.calc-in.sm{width:70px;}
+.calc-in:focus{outline:none;border-color:#2a72d8;box-shadow:0 0 0 2px rgba(26,92,191,.15);background:#fff;}
+.calc-sel{padding:5px 6px;border:1px solid #c8d4e0;border-radius:4px;font-family:var(--sans);font-size:12px;color:#0d1f35;background:#fff;}
+.calc-det{background:#fff;border:1px solid #c8d4e0;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;max-width:620px;}
+.calc-det h3{font-family:var(--serif);font-size:16px;font-weight:300;color:#0d1f35;margin:0 0 2px;}
+.calc-det .sub{font-family:var(--mono);font-size:10px;color:#4e6c8a;margin-bottom:12px;}
+.calc-ln{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #e0e8f0;font-size:12px;}
+.calc-ln span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.calc-ln.ind{padding-left:14px;color:#4e6c8a;font-size:11px;}
+.calc-ln.tot{border-bottom:1px solid #c8d4e0;border-top:1px solid #c8d4e0;font-weight:600;margin-top:4px;}
+.calc-ln.neto{font-weight:700;color:#0a6a40;font-size:13px;border-bottom:none;}
+.calc-ln.fab{color:#5b3aa6;}
+.calc-pct{font-family:var(--mono);font-size:10px;color:#8aa0b8;margin-left:6px;}
+.calc-nota{font-size:11px;color:#4e6c8a;line-height:1.5;margin-top:10px;}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:9px;color:#4e6c8a;text-transform:uppercase;letter-spacing:.5px;}
+.calc-grid .calc-in,.calc-grid .calc-sel{width:100%;box-sizing:border-box;}
+.calc-vacio{padding:22px;text-align:center;color:#4e6c8a;font-size:13px;}
+.calc-buscar{padding:6px 10px;border:1px solid #c8d4e0;border-radius:4px;font-size:12px;width:220px;max-width:100%;}
+@media (max-width:640px){.calc-mes{min-width:0;}.calc-estado{width:100%;margin-left:0;}}
+/* Celular: cada anestesiólogo como tarjeta */
+@media (max-width:760px){
+  #view-calculadora .page-hdr p{font-size:11px;}
+  #view-calculadora input,#view-calculadora select{font-size:16px;} /* evita el zoom automático del iPhone */
+  .calc-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .calc-tab{white-space:nowrap;padding:8px 10px;}
+  .calc-kpis{grid-template-columns:1fr 1fr;gap:8px;}
+  .calc-kpi{padding:10px 12px;}.calc-kpi .v{font-size:15px;}
+  .calc-busca{width:100%!important;}
+  .calc-wrap{overflow:visible;background:none;border:none;}
+  .calc-resp thead{display:none;}
+  .calc-resp,.calc-resp tbody,.calc-resp tfoot,.calc-resp tr,.calc-resp td{display:block;width:100%;box-sizing:border-box;}
+  .calc-resp tr{background:#fff;border:1px solid #c8d4e0;border-radius:8px;padding:10px 12px;margin-bottom:10px;}
+  .calc-resp tr.sel td{background:none;}.calc-resp tr.sel{border-color:#1a5cbf;box-shadow:0 0 0 1px #1a5cbf;}
+  .calc-resp td{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;border:none;padding:5px 0;white-space:normal;text-align:right;}
+  .calc-resp td::before{content:attr(data-l);font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#4e6c8a;text-align:left;flex:1 1 40%;}
+  .calc-resp td:first-child{display:block;text-align:left;font-size:15px;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid #e6edf4;}
+  .calc-resp td:first-child::before{display:none;}
+  .calc-resp td:empty{display:none;}
+  .calc-resp td .calc-sm{flex-basis:100%;text-align:right;}
+  .calc-resp .calc-in{width:160px;}.calc-resp .calc-in.sm{width:80px;}
+  .calc-resp .calc-sel{max-width:100%;}
+  .calc-resp tfoot tr{background:#f3f6fa;}
+  .calc-resp tfoot td{background:none;border:none;}
+  .calc-resp td.neto{font-size:15px;}
+  .calc-wa,.calc-pdf{padding:6px 12px;font-size:12px;}
+  .calc-det{max-width:100%;padding:14px;}
+  .calc-ln{font-size:12px;}
+  .calc-grid{grid-template-columns:1fr 1fr;}
+  .calc-kpi.neto{grid-column:1/-1;}
+  .calc-resp td.calc-na{display:none;}
+}
+@media print{#cuadro-busca,#cuadro-sinh-btn{display:none!important;}}
+@media print{#view-calculadora .page-actions,#view-calculadora .calc-tabs{display:none!important;}}
+.calc-wa,.calc-pdf{padding:2px 8px;font-size:10px;}
+.calc-wa{background:#25d366;border-color:#1ebe5a;color:#fff;}.calc-wa:hover{background:#1ebe5a;color:#fff;}
+.calc-pdf{background:#fff;border-color:#b42318;color:#b42318;}.calc-pdf:hover{background:#fdecea;color:#b42318;}
+.calc-x{background:none;border:none;color:#9ab0c8;font-size:15px;line-height:1;cursor:pointer;padding:0 6px 0 0;}
+.calc-x:hover{color:#b42318;}
+.calc-busca{position:relative;width:340px;max-width:100%;}
+.calc-busca .calc-buscar{width:100%;box-sizing:border-box;padding:8px 12px;font-size:13px;}
+.calc-sug{position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1px solid #c8d4e0;border-top:none;border-radius:0 0 6px 6px;box-shadow:0 8px 20px rgba(13,31,53,.12);max-height:320px;overflow:auto;text-align:left;}
+.calc-sug:empty{display:none;}
+.calc-sug-it{display:block;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid #eef2f6;padding:8px 12px;font-family:var(--sans);font-size:13px;color:#0d1f35;cursor:pointer;}
+.calc-sug-it.on,.calc-sug-it:hover{background:#eef4fd;}
+.calc-sug-no{padding:10px 12px;font-size:12px;color:#8aa0b8;}
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1184,6 +1276,9 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
         <button class="nav-item" onclick="navTo('cobertura')" data-v="cobertura" id="nav-cobertura">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="7" y="13" width="3" height="3"/><rect x="14" y="13" width="3" height="3"/></svg>Cobertura del mes
         </button>
+        <button class="nav-item" id="nav-calc" onclick="navTo('calculadora')" data-v="calculadora" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>Calculadora de descuentos
+        </button>
         <button class="nav-item" id="nav-cuadro" onclick="navTo('cuadro')" data-v="cuadro" style="display:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Cuadro
         </button>
@@ -1237,6 +1332,27 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
         </div>
       </div>
 
+      <!-- CALCULADORA DE DESCUENTOS (v2.42.0, solo administrador) -->
+      <div id="view-calculadora" class="view">
+        <div class="page-hdr">
+          <div><h2>Calculadora de descuentos</h2><p>Proyección de lo que recibe cada anestesiólogo a partir de su facturación bruta del mes de servicios. Solo la ve el administrador.</p></div>
+          <div class="page-actions" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button class="btn" onclick="calcNav(-1)" aria-label="Mes anterior">←</button>
+            <span class="calc-mes" id="calc-mes">—</span>
+            <button class="btn" onclick="calcNav(1)" aria-label="Mes siguiente">→</button>
+            <button class="btn" onclick="calcTraerAgenda()" title="Llena la facturación bruta con el estimado de horas × tarifa que ya calcula AgendaANS">Traer de la agenda</button>
+          </div>
+        </div>
+        <div class="calc-tabs" role="tablist">
+          <button class="calc-tab" data-ct="asoc" onclick="calcTab('asoc')">Asociados (FABs)</button>
+          <button class="calc-tab" data-ct="ops" onclick="calcTab('ops')">Contrato OPS</button>
+          <button class="calc-tab" data-ct="cfg" onclick="calcTab('cfg')">Contratos y parámetros</button>
+          <span class="calc-estado" id="calc-estado"></span>
+        </div>
+        <div id="calc-aviso"></div>
+        <div id="calc-body"></div>
+      </div>
+
       <!-- CUADRO -->
       <div id="view-cuadro" class="view">
         <div class="page-hdr">
@@ -1263,6 +1379,11 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
               <button class="emp-tab all" onclick="setCuadroFiltro('all',this)">Todos</button>
               <button class="emp-tab" onclick="setCuadroFiltro('SEDAR',this)">SEDAR</button>
               <button class="emp-tab" onclick="setCuadroFiltro('Colsubsidio',this)">Colsubsidio</button>
+            </div>
+            <button class="btn" id="cuadro-sinh-btn" onclick="toggleCuadroSinHoras()" style="display:none;" title="Anestesiólogos sin horas registradas en el mes"></button>
+            <div class="calc-busca" id="cuadro-busca" style="width:280px;display:none;">
+              <input class="calc-buscar" type="search" autocomplete="off" placeholder="Buscar anestesiólogo para editar su agenda…" oninput="cuadroBuscar(this)" onfocus="cuadroBuscar(this)" onkeydown="cuadroBuscarTecla(event,this)" onblur="setTimeout(()=>{const l=this.nextElementSibling;if(l)l.innerHTML='';},180)" aria-label="Buscar anestesiólogo para editar su agenda">
+              <div class="calc-sug" role="listbox"></div>
             </div>
             <button class="btn prim" onclick="exportarPDF()" style="gap:5px;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
@@ -2749,6 +2870,16 @@ async function dbWrite(method, path, body){
 //  y la pantalla de login siempre muestran la primera entrada.
 // ══════════════════════════════════════════════════════════════
 const CHANGELOG=[
+  {v:'2.42.0',n:'Calculadora de descuentos',f:'2026-11-30',cambios:[
+    'Nuevo menú "Calculadora de descuentos" (solo administrador): se digita la facturación bruta del mes de cada anestesiólogo y la app proyecta sus descuentos y el neto a girar. Los datos solo los ve el administrador.',
+    'Asociados (FABs): FAB editable por asociado (en la tabla o en la configuración); legalización estimada en 6,25 % de los FABs (2,5 % del bruto con FAB 40 %); administración básica 6 % y fondo de educación 0,5 % fijos; retiro de fondo sindical 8 % fijo, marcado solo el mes que aplica; seguridad social 11,39 % de (bruto − FABs). Calibrado con liquidaciones reales. Préstamos opcionales. Muestra el neto girado y el total si se legaliza el FAB completo.',
+    'Contrato OPS: gastos de administración = legalización 2,5 % + administración básica 6 % + educación 0,5 % (9 %), o un porcentaje manual; seguridad social calculada (IBC 40 %, salud, pensión, solidaridad y ARL) o valor fijo definido por cada anestesiólogo, y retención en la fuente según régimen: simple (sin retención) u ordinario (tabla del art. 383 o tarifa 10 %/11 %).',
+    'Botón "Traer de la agenda" para llenar la facturación bruta con el estimado de horas × tarifa. En el detalle de cada liquidación: "Enviar PDF por WhatsApp" (genera el PDF; en celular o Mac lo adjunta directo con Compartir, si no lo descarga y abre el chat del anestesiólogo con el mensaje listo), "Descargar PDF" y "Copiar texto".',
+    'Cuadro de turnos: buscador de anestesiólogos (administrador). Al escribir parte del nombre muestra a todos, incluso a quienes no tienen horas, con sus horas del mes; al elegir uno se abre directamente el editor de su agenda para administrar su disponibilidad.',
+    'Cuadro de turnos: ya no muestra a los anestesiólogos sin horas en el mes. El botón "Mostrar sin horas (N)" los vuelve a mostrar, por ejemplo para abrir la agenda de alguien que aún no ha entregado disponibilidad.',
+    'Calculadora adaptada al celular: cada anestesiólogo se ve como una tarjeta con sus campos y botones PDF / WhatsApp.',
+    'El cálculo de horas por anestesiólogo y de hospitalarios no cambia.'
+  ]},
   {v:'2.41.0',n:'Nuevas vistas y mi agenda',f:'2026-11-25',cambios:[
     'Distribución de Salas: selector de vista arriba a la derecha. "Línea de tiempo" muestra cada sala con sus franjas AM (07–13), PM (13–19) y Noche (19–07); al soltar un nombre sobre una franja el turno se ajusta a esa franja. "Por servicio" agrupa las salas en Quirófanos, Consulta externa, Fuera de quirófano y Noche, en modo oscuro. "Tarjetas" es la vista de siempre. La app recuerda la última vista elegida.',
     'Indicadores del día sobre las salas: puestos activos, cubiertos, con disponibilidad, sin asignar y con horas sin cubrir.',
@@ -3062,6 +3193,33 @@ let calY=new Date().getFullYear(),calM=new Date().getMonth(),calFiltro='all';
 let dY=new Date().getFullYear(),dM=new Date().getMonth(),dispTri=0;
 let distDate=toISO(new Date()),salasCur=[];
 let dispDia=null,dispT=new Set();
+// v2.42.0 — Buscador del cuadro: abre el editor de agenda de cualquier anestesiólogo (también los ocultos sin horas)
+let CUADRO_H={};
+function cuadroBuscar(el){
+  const lst=el.nextElementSibling;if(!lst)return;
+  const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q=norm(el.value).trim();if(!q){lst.innerHTML='';return;}
+  const pal=q.split(/\s+/);
+  const res=getDocs().filter(d=>pal.every(w=>norm(d.nombre+' '+d.apellidos).includes(w))).slice(0,10);
+  lst.innerHTML=res.length?res.map((d,k)=>{const h=CUADRO_H[d.id]||0;
+    return `<button type="button" class="calc-sug-it${k===0?' on':''}" data-uid="${d.id}" onmousedown="event.preventDefault();cuadroBuscarAbrir('${d.id}')">${escHtml(d.nombre+' '+d.apellidos)}<span class="calc-sm">${escHtml(d.empresa||'')}${esHospRol(d.rol)?' · hospitalario':''} · ${h?h+' h este mes':'sin horas este mes'}</span></button>`;}).join('')
+    :'<div class="calc-sug-no">Sin resultados</div>';
+}
+function cuadroBuscarTecla(ev,el){
+  const lst=el.nextElementSibling;if(!lst)return;
+  const its=[...lst.querySelectorAll('.calc-sug-it')];let k=its.findIndex(x=>x.classList.contains('on'));
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();if(!its.length)return;
+    if(k>=0)its[k].classList.remove('on');k=ev.key==='ArrowDown'?Math.min(its.length-1,k+1):Math.max(0,k-1);its[k].classList.add('on');}
+  else if(ev.key==='Enter'){ev.preventDefault();if(k>=0)cuadroBuscarAbrir(its[k].dataset.uid);}
+  else if(ev.key==='Escape'){el.value='';lst.innerHTML='';}
+}
+function cuadroBuscarAbrir(uid){
+  const box=document.getElementById('cuadro-busca');
+  if(box){const i=box.querySelector('input');if(i){i.value='';i.blur();}const l=box.querySelector('.calc-sug');if(l)l.innerHTML='';}
+  abrirEditorDoc(uid);
+}
+let cuadroVerSinHoras=false; // v2.42.0 — el cuadro oculta por defecto a quien no tiene horas en el mes
+function toggleCuadroSinHoras(){cuadroVerSinHoras=!cuadroVerSinHoras;renderCuadro();}
 let cuadroF='all',cuadroTri=1,cuadroMes=new Date().getMonth(),cuadroAnio=new Date().getFullYear(),uFiltro='all';
 
 function toISO(d){return d.toISOString().slice(0,10);}
@@ -3319,6 +3477,7 @@ async function onLogin(user){
     const bvp=document.getElementById('btn-verif-pdf');if(bvp)bvp.style.display=APP.isAdmin?'':'none';
     const bhv=document.getElementById('btn-hist-verif');if(bhv)bhv.style.display=APP.isAdmin?'':'none';
     const nc=document.getElementById('nav-cuadro');if(nc)nc.style.display=APP.isAdmin?'':'none';
+    const ncal=document.getElementById('nav-calc');if(ncal)ncal.style.display=APP.canEdit?'':'none';
     const bsd=document.getElementById('btn-save-dist');if(bsd)bsd.style.display=APP.canEdit?'':'none';
     const nl=document.getElementById('nav-dist-label');
     if(nl)nl.textContent='Distribucion Salas';
@@ -3563,6 +3722,7 @@ function navTo(v){
         cargarDistribucion(distDate),
       ]).then(renderDist);
     },
+    calculadora:()=>calcInit(),
     usuarios:()=>renderUsuarios(),
     comunicados:()=>comRender(),
     perfil:()=>renderPerfil(),
@@ -3915,6 +4075,14 @@ function renderCuadro(){
     if(esAdminA!==esAdminB) return esAdminB-esAdminA;
     return contarHorasMes(b)-contarHorasMes(a);
   });
+
+  // v2.42.0 — Ocultar del cuadro a quien no tiene horas en el mes (solo vista; no cambia ningún cálculo)
+  CUADRO_H={};getDocs().forEach(d=>{CUADRO_H[d.id]=contarHorasMes(d);});
+  const cBus=document.getElementById('cuadro-busca');if(cBus)cBus.style.display=APP.canEdit?'':'none';
+  const nSinHoras=docs.filter(d=>contarHorasMes(d)===0).length;
+  if(!cuadroVerSinHoras) docs=docs.filter(d=>contarHorasMes(d)>0);
+  const bSH=document.getElementById('cuadro-sinh-btn');
+  if(bSH){bSH.style.display=nSinHoras?'':'none';bSH.textContent=cuadroVerSinHoras?'Ocultar sin horas':`Mostrar sin horas (${nSinHoras})`;}
 
   // ── CSS dinámico para que el mes quepa en pantalla ──
   // Calculamos ancho de columna basado en días del mes
@@ -10779,6 +10947,619 @@ function comImprimirExpediente(){
     const urls=await Promise.all(filas.map(f=>comUrl(f.firma_path)));
     return filas.map((f,i)=>comActaHtml(f.comunicados,f,p,urls[i])).join('');
   });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  v2.42.0 — CALCULADORA DE DESCUENTOS (solo administrador)
+//  Asociados: porcentajes calibrados con las liquidaciones de Fabián
+//  (servicios jul, ago y sep 2026): legalización 6,25 % de los FABs
+//  (= 2,5 % del bruto con FAB 40 %), administración básica 6 % y
+//  educación 0,5 % sobre el bruto; FABs editables por asociado; retiro de
+//  fondo sindical 8 % fijo (se marca el mes que aplica); seguridad social
+//  11,39 % de (bruto − FABs).
+//  OPS: gastos = legalización 2,5 % + administración 6 % + educación 0,5 %
+//  (9 %), o un porcentaje manual; seguridad social (calculada con
+//  IBC 40 % o valor fijo) y retención según régimen (simple / ordinario).
+//  No toca el cálculo de horas ni la facturación estimada existente.
+// ══════════════════════════════════════════════════════════════
+const CALC_T='calculadora_descuentos';
+const CALC_LS='agendaans-calc-v1';
+const CALC_DEF={
+  asoc:{legalBase:'fabs',legalFab:6.25,legal:2.5,admin:6,edu:0.5,recre:0,fsind:8,ssTasa:11.39},
+  ops:{adminModo:'combinado',admin:8.5,ibc:40,salud:12.5,pension:16,smmlv:1750905,uvt:52374,baseRet:'bruto'}
+};
+const CALC_ARL={I:0.522,II:1.044,III:2.436,IV:4.35,V:6.96};
+const CALC_REG={simple:'Régimen simple (RST)',ord383:'Ordinario — tabla art. 383',ord10:'Ordinario — tarifa 10 %',ord11:'Ordinario — tarifa 11 %'};
+const CALC_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function calcNuevo(uid){return {uid,cfg:null,per:{},y:null,m:null,tab:'asoc',sel:null,modo:'db',saveT:{},filtro:'',verTodos:false};}
+let CALC=calcNuevo(null);
+
+// ── Utilidades ────────────────────────────────────────────────
+const calcMoney=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n||0));
+const calcMil=n=>n?new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n)):'';
+const calcPctTxt=n=>String(+(+n||0).toFixed(4)).replace('.',',')+' %';
+function calcNumMoney(s){const d=String(s||'').replace(/[^\d]/g,'');return d?parseInt(d,10):0;}
+function calcNumPct(s){const v=parseFloat(String(s||'').replace(',','.'));return isFinite(v)?v:0;}
+function calcEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function calcPerKey(){return 'periodo:'+CALC.y+'-'+String(CALC.m+1).padStart(2,'0');}
+function calcPer(){const k=calcPerKey();if(!CALC.per[k])CALC.per[k]={};return CALC.per[k];}
+function calcNom(uid){const p=getP(uid);if(!p)return '—';try{return nombreCorto(p);}catch(e){return p.nombre+' '+p.apellidos;}}
+function calcEstado(txt,cls){const e=document.getElementById('calc-estado');if(!e)return;e.textContent=txt||'';e.className='calc-estado'+(cls?' '+cls:'');}
+
+// ── Persistencia: Supabase (tabla calculadora_descuentos, solo admin);
+//    si la tabla aún no existe, respaldo en este navegador ─────────
+function calcLsGet(){try{return JSON.parse(localStorage.getItem(CALC_LS)||'{}')||{};}catch(e){return {};}}
+function calcLsSet(clave,datos){try{const o=calcLsGet();o[clave]=datos;localStorage.setItem(CALC_LS,JSON.stringify(o));}catch(e){}}
+function calcAviso(){
+  const a=document.getElementById('calc-aviso');if(!a)return;
+  a.innerHTML=CALC.modo==='local'?'<div class="alert warn">La tabla <b>calculadora_descuentos</b> aún no existe en Supabase: por ahora los datos se guardan solo en este navegador. Ejecute <b>supabase/migracion_v2.42.0_calculadora.sql</b> en el SQL Editor para guardarlos en la base de datos.</div>':'';
+}
+async function calcLeer(clave){
+  if(CALC.modo==='db'){
+    const {data,error}=await db.from(CALC_T).select('clave,datos').eq('clave',clave).maybeSingle();
+    if(!error) return data?data.datos:null;
+    if(/does not exist|Could not find|schema cache|relation/i.test(error.message||'')){CALC.modo='local';calcAviso();}
+    else{console.error('calcLeer',error.message);calcEstado('No se pudo leer: '+error.message,'err');return null;}
+  }
+  return calcLsGet()[clave]||null;
+}
+async function calcEscribir(clave,datos){
+  if(CALC.modo==='db'){
+    try{
+      const r=await fetchConTimeout(SUPA_URL+'/rest/v1/'+CALC_T+'?on_conflict=clave',{method:'POST',
+        headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+_token(),'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+        body:JSON.stringify([{clave,datos,updated_at:new Date().toISOString(),updated_by:APP.user?APP.user.id:null}])});
+      if(r.ok) return true;
+      const t=await r.text();throw new Error(t||r.statusText);
+    }catch(e){console.error('calcEscribir',e.message);calcEstado('Error al guardar — revise la conexión','err');return false;}
+  }
+  calcLsSet(clave,datos);return true;
+}
+function calcGuardar(clave){
+  clearTimeout(CALC.saveT[clave]);calcEstado('Guardando…');
+  CALC.saveT[clave]=setTimeout(async()=>{
+    const datos=clave==='config'?CALC.cfg:CALC.per[clave];
+    const ok=await calcEscribir(clave,datos);
+    if(ok) calcEstado(CALC.modo==='db'?'Guardado ✓':'Guardado en este navegador','ok');
+  },700);
+}
+
+// ── Contrato de cada anestesiólogo ────────────────────────────
+function calcDefContrato(uid){
+  // Nadie entra a la calculadora por defecto: el administrador elige a quién liquidar
+  return {tipo:'',fab:40,ssModo:'auto',ssValor:0,regimen:'ord383',arl:'I',otrasDed:0};
+}
+function calcContrato(uid){return Object.assign(calcDefContrato(uid),(CALC.cfg&&CALC.cfg.contratos&&CALC.cfg.contratos[uid])||{});}
+function calcSetContrato(uid,campo,valor){
+  const c=calcContrato(uid);c[campo]=valor;CALC.cfg.contratos[uid]=c;calcGuardar('config');
+}
+function calcPersonas(){
+  const vistos={};
+  return APP.perfiles.filter(p=>p.activo&&p.rol!=='viewer'&&p.rol!=='jefe_enfermeria'&&!vistos[p.id]&&(vistos[p.id]=1))
+    .sort((a,b)=>(a.apellidos||'').localeCompare(b.apellidos||'','es'));
+}
+function calcLista(tipo){return calcPersonas().filter(p=>calcContrato(p.id).tipo===tipo).map(p=>p.id);}
+
+// ── Motor de cálculo ──────────────────────────────────────────
+function calcAsoc(uid,bruto,prest){
+  const a=CALC.cfg.asoc,c=calcContrato(uid),r=Math.round;
+  bruto=+bruto||0;prest=+prest||0;
+  const pv=calcPer()[uid]||{};
+  const fabs=r(bruto*(+c.fab||0)/100);
+  const legal=a.legalBase==='bruto'?r(bruto*a.legal/100):r(fabs*a.legalFab/100);
+  const fsind=pv.fsind?r(bruto*a.fsind/100):0,
+        recre=r(bruto*a.recre/100),adm=r(bruto*a.admin/100),edu=r(bruto*a.edu/100);
+  const ded=legal+fabs+fsind+recre+adm+edu;
+  const ss=c.ssModo==='manual'?r(+c.ssValor||0):Math.round(Math.max(0,bruto-fabs)*a.ssTasa/100/100)*100;
+  const neto=bruto-ded-ss-prest;
+  return {bruto,legal,fabs,fsind,recre,adm,edu,fijos:ded-fabs,ded,ss,ret:0,prest,neto,real:neto+fabs,c};
+}
+function calcFsp(n){if(n<4)return 0;if(n<16)return 1;if(n<17)return 1.2;if(n<18)return 1.4;if(n<19)return 1.6;if(n<20)return 1.8;return 2;}
+function calcTabla383(u){
+  if(u<=95)return 0;if(u<=150)return (u-95)*0.19;if(u<=360)return (u-150)*0.28+10;
+  if(u<=640)return (u-360)*0.33+69;if(u<=945)return (u-640)*0.35+162;if(u<=2300)return (u-945)*0.37+268;
+  return (u-2300)*0.39+770;
+}
+// OPS: legalización + administración básica + educación (o porcentaje manual)
+function calcOpsAdmPct(){const o=CALC.cfg.ops,a=CALC.cfg.asoc;return o.adminModo==='manual'?+o.admin||0:+((+a.legal||0)+(+a.admin||0)+(+a.edu||0)).toFixed(4);}
+function calcOps(uid,bruto,prest){
+  const o=CALC.cfg.ops,c=calcContrato(uid),r=Math.round;
+  bruto=+bruto||0;prest=+prest||0;
+  const adm=r(bruto*calcOpsAdmPct()/100);
+  const base=o.baseRet==='neto'?bruto-adm:bruto;
+  let ss=0,ssd=null,inc=0;
+  if(c.ssModo==='manual'){ss=r(+c.ssValor||0);inc=ss;}
+  else if(base>0){
+    const sm=+o.smmlv||1,up=x=>Math.ceil(x/100)*100;
+    const ibc=Math.min(Math.max(base*o.ibc/100,sm),25*sm);
+    const fspR=calcFsp(ibc/sm);
+    const salud=up(ibc*o.salud/100),pension=up(ibc*o.pension/100),arl=up(ibc*(CALC_ARL[c.arl]||0.522)/100),fsp=up(ibc*fspR/100);
+    ss=salud+pension+arl+fsp;inc=salud+pension+fsp;
+    ssd={ibc,salud,pension,arl,fsp,fspR,arlP:CALC_ARL[c.arl]||0.522};
+  }
+  let ret=0,rd=null;
+  if(base>0&&c.regimen!=='simple'){
+    if(c.regimen==='ord10') ret=r(base*0.10);
+    else if(c.regimen==='ord11') ret=r(base*0.11);
+    else{
+      const U=+o.uvt||1;
+      const sub=Math.max(0,base-inc);
+      const tope=Math.min(sub*0.40,1340*U/12);              // deducciones + exentas: 40 % y 1.340 UVT/año
+      const ded=Math.min(Math.max(0,+c.otrasDed||0),tope);
+      const ex=Math.min((sub-ded)*0.25,790*U/12,Math.max(0,tope-ded)); // renta exenta 25 %, máx. 790 UVT/año
+      const grav=Math.max(0,sub-ded-ex),uvt=grav/U;
+      ret=Math.round(calcTabla383(uvt)*U/1000)*1000;
+      rd={sub,ded,ex,grav,uvt,inc};
+    }
+  }
+  const neto=bruto-adm-ss-ret-prest;
+  return {bruto,adm,base,ss,ssd,ret,rd,prest,neto,c};
+}
+
+// ── Navegación ────────────────────────────────────────────────
+async function calcInit(){
+  const body=document.getElementById('calc-body');if(!body)return;
+  if(!APP.canEdit){body.innerHTML='<div class="alert warn">Solo el administrador puede usar la calculadora de descuentos.</div>';return;}
+  if(CALC.uid!==(APP.user&&APP.user.id)) CALC=calcNuevo(APP.user&&APP.user.id);
+  if(CALC.y==null){const n=new Date();CALC.y=n.getFullYear();CALC.m=n.getMonth();}
+  body.innerHTML='<div class="calc-vacio">Cargando…</div>';
+  if(!APP.perfiles.length) await cargarPerfiles();
+  if(!CALC.cfg){
+    const c=await calcLeer('config')||{};
+    CALC.cfg={asoc:Object.assign({},CALC_DEF.asoc,c.asoc||{}),ops:Object.assign({},CALC_DEF.ops,c.ops||{}),contratos:c.contratos||{}};
+  }
+  calcAviso();
+  await calcCargarPer();
+  calcRender();
+}
+async function calcCargarPer(){
+  const k=calcPerKey();
+  if(!CALC.per[k]) CALC.per[k]=(await calcLeer(k))||{};
+}
+async function calcNav(d){
+  if(!APP.canEdit||CALC.y==null)return;
+  const t=new Date(CALC.y,CALC.m+d,1);CALC.y=t.getFullYear();CALC.m=t.getMonth();CALC.sel=null;
+  await calcCargarPer();calcRender();
+}
+function calcTab(t){CALC.tab=t;CALC.sel=null;calcRender();}
+function calcSel(uid){CALC.sel=CALC.sel===uid?null:uid;calcRender();}
+
+function calcRender(){
+  const body=document.getElementById('calc-body');if(!body||!CALC.cfg)return;
+  const mes=document.getElementById('calc-mes');
+  if(mes) mes.textContent='Servicios de '+CALC_MES[CALC.m]+' '+CALC.y;
+  document.querySelectorAll('.calc-tab').forEach(b=>b.classList.toggle('on',b.dataset.ct===CALC.tab));
+  if(CALC.tab==='asoc') body.innerHTML=calcHtmlAsoc();
+  else if(CALC.tab==='ops') body.innerHTML=calcHtmlOps();
+  else body.innerHTML=calcHtmlCfg();
+  calcEtiquetar();
+}
+// Copia el título de cada columna a sus celdas (data-l): en celular la tabla se ve como tarjetas
+function calcEtiquetar(){
+  document.querySelectorAll('#view-calculadora table.calc-resp').forEach(t=>{
+    const ths=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    t.querySelectorAll('tbody tr, tfoot tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(ths[i])td.setAttribute('data-l',ths[i]);}));
+  });
+}
+
+// ── Entradas de facturación bruta / préstamos ─────────────────
+function calcInputMoney(uid,campo,val){
+  return `<input class="calc-in" inputmode="numeric" autocomplete="off" data-uid="${uid}" data-campo="${campo}" value="${calcMil(val)}" placeholder="0" onfocus="this.value=this.value.replace(/[^\\d]/g,'');this.select()" onblur="this.value=calcMil(calcNumMoney(this.value))" oninput="calcIn(this)" aria-label="${campo==='bruto'?'Facturación bruta':'Préstamos u otros descuentos'} de ${calcEsc(calcNom(uid))}">`;
+}
+function calcIn(el){
+  const uid=el.dataset.uid,campo=el.dataset.campo,per=calcPer();
+  per[uid]=Object.assign({},per[uid]||{},{[campo]:calcNumMoney(el.value)});
+  calcGuardar(calcPerKey());
+  calcRefrescarCeldas();
+}
+// Actualiza solo las celdas calculadas (sin re-renderizar, para no perder el foco)
+function calcRefrescarCeldas(){
+  const tipo=CALC.tab==='ops'?'ops':'asociado';
+  const calc=CALC.tab==='ops'?calcOps:calcAsoc;
+  const per=calcPer();
+  calcLista(tipo).forEach(uid=>{
+    const v=calc(uid,per[uid]&&per[uid].bruto,per[uid]&&per[uid].prest);
+    document.querySelectorAll(`[data-out^="${uid}|"]`).forEach(td=>{
+      const k=td.dataset.out.split('|')[1];td.textContent=calcMoney(v[k]);
+      if(k==='neto') td.classList.toggle('neg',v.neto<0);
+    });
+  });
+  const t=document.getElementById('calc-tot');if(t)t.outerHTML=CALC.tab==='ops'?calcKpisOps():calcKpisAsoc();
+  const f=document.getElementById('calc-foot');if(f){f.innerHTML=CALC.tab==='ops'?calcFootOps():calcFootAsoc();calcEtiquetar();}
+  const d=document.getElementById('calc-det');if(d&&CALC.sel)d.outerHTML=CALC.tab==='ops'?calcDetOps(CALC.sel):calcDetAsoc(CALC.sel);
+}
+function calcSuma(tipo,calc){
+  const per=calcPer(),s={};
+  calcLista(tipo).forEach(uid=>{const v=calc(uid,per[uid]&&per[uid].bruto,per[uid]&&per[uid].prest);
+    Object.keys(v).forEach(k=>{if(typeof v[k]==='number')s[k]=(s[k]||0)+v[k];});});
+  return s;
+}
+function calcKpi(l,v,cls){return `<div class="calc-kpi ${cls||''}"><div class="l">${l}</div><div class="v">${calcMoney(v)}</div></div>`;}
+// Buscador para agregar un anestesiólogo a la pestaña (asociado u OPS)
+function calcSinTilde(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function calcAgregarBox(tipo,vacio){
+  const box=`<div class="calc-busca"><input class="calc-buscar calc-busca-in" type="search" autocomplete="off" placeholder="Buscar anestesiólogo para agregar${tipo==='ops'?' (OPS)':''}…" oninput="calcBuscarAgregar(this,'${tipo}')" onkeydown="calcBuscarTecla(event,this,'${tipo}')" onfocus="calcBuscarAgregar(this,'${tipo}')" onblur="setTimeout(()=>{const l=this.nextElementSibling;if(l)l.innerHTML='';},180)" aria-label="Buscar anestesiólogo para agregar"><div class="calc-sug" role="listbox"></div></div>`;
+  if(vacio) return `<div class="panel-box calc-vacio">Busque por nombre o apellido a los anestesiólogos que desea liquidar${tipo==='ops'?' con contrato OPS':' como asociados'}.<div style="display:flex;justify-content:center;margin-top:12px;">${box}</div></div>`;
+  return `<div style="margin:0 0 10px;">${box}</div>`;
+}
+function calcBuscarAgregar(el,tipo){
+  const lst=el.nextElementSibling;if(!lst)return;
+  const q=calcSinTilde(el.value).trim();
+  if(!q){lst.innerHTML='';return;}
+  const pal=q.split(/\s+/);
+  const otro=tipo==='ops'?'asociado':'ops';
+  const res=calcPersonas().filter(p=>calcContrato(p.id).tipo!==tipo&&pal.every(w=>calcSinTilde(p.nombre+' '+p.apellidos).includes(w))).slice(0,8);
+  lst.innerHTML=res.length?res.map((p,k)=>{const t=calcContrato(p.id).tipo;
+    return `<button type="button" class="calc-sug-it${k===0?' on':''}" data-uid="${p.id}" onmousedown="event.preventDefault();calcAgregar('${tipo}','${p.id}')">${calcEsc(calcNom(p.id))}<span class="calc-sm">${calcEsc(p.empresa||'')}${t===otro?(otro==='ops'?' · hoy en OPS':' · hoy asociado'):''}</span></button>`;}).join('')
+    :'<div class="calc-sug-no">Sin resultados</div>';
+}
+function calcBuscarTecla(ev,el,tipo){
+  const lst=el.nextElementSibling;if(!lst)return;
+  const its=[...lst.querySelectorAll('.calc-sug-it')];let k=its.findIndex(x=>x.classList.contains('on'));
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();if(!its.length)return;
+    if(k>=0)its[k].classList.remove('on');k=ev.key==='ArrowDown'?Math.min(its.length-1,k+1):Math.max(0,k-1);its[k].classList.add('on');}
+  else if(ev.key==='Enter'){ev.preventDefault();if(k>=0)calcAgregar(tipo,its[k].dataset.uid);}
+  else if(ev.key==='Escape'){el.value='';lst.innerHTML='';}
+}
+function calcAgregar(tipo,uid){
+  calcSetContrato(uid,'tipo',tipo);CALC.sel=null;calcRender();
+  const i=document.querySelector(`input[data-uid="${uid}"][data-campo="bruto"]`);if(i){i.focus();i.scrollIntoView({block:'center'});}
+}
+function calcQuitar(uid){
+  calcSetContrato(uid,'tipo','');if(CALC.sel===uid)CALC.sel=null;calcRender();
+  toast(calcNom(uid)+' salió de la lista','info');
+}
+function calcBtnQuitar(uid){return `<button class="calc-x" onclick="calcQuitar('${uid}')" title="Quitar de la lista" aria-label="Quitar a ${calcEsc(calcNom(uid))} de la lista">×</button>`;}
+
+// ── Pestaña Asociados ─────────────────────────────────────────
+function calcKpisAsoc(){
+  const s=calcSuma('asociado',calcAsoc);
+  return `<div class="calc-kpis" id="calc-tot">${calcKpi('Facturación bruta',s.bruto)}${calcKpi('Descuentos agremiación',s.fijos)}${calcKpi('FABs al fondo social',s.fabs)}${calcKpi('Seguridad social',s.ss)}${calcKpi('Neto girado',s.neto,'neto')}</div>`;
+}
+function calcFootAsoc(){
+  const s=calcSuma('asociado',calcAsoc);
+  return `<tr><td>Total</td><td></td><td class="r">${calcMoney(s.bruto)}</td><td></td><td class="r">${calcMoney(s.fijos)}</td><td class="r">${calcMoney(s.fabs)}</td><td class="r">${calcMoney(s.ss)}</td><td class="r">${calcMoney(s.prest)}</td><td class="r neto">${calcMoney(s.neto)}</td><td class="r">${calcMoney(s.real)}</td></tr>`;
+}
+function calcHtmlAsoc(){
+  const uids=calcLista('asociado');
+  if(!uids.length) return calcAgregarBox('asociado',true);
+  const a=CALC.cfg.asoc,per=calcPer();
+  let h=calcKpisAsoc()+calcAgregarBox('asociado');
+  h+=`<div class="calc-wrap"><table class="calc-tbl calc-resp"><thead><tr><th>Anestesiólogo</th><th>FAB %</th><th class="r">Facturación bruta</th><th title="Retiro de fondo sindical ${calcPctTxt(a.fsind)} — marque si aplica este mes">Retiro sind. ${calcPctTxt(a.fsind)}</th><th class="r">Desc. fijos</th><th class="r">FABs</th><th class="r">Seg. social</th><th class="r">Préstamos / otros</th><th class="r">Neto girado</th><th class="r">Neto + FABs</th></tr></thead><tbody>`;
+  uids.forEach(uid=>{
+    const pv=per[uid]||{},v=calcAsoc(uid,pv.bruto,pv.prest);
+    h+=`<tr class="${CALC.sel===uid?'sel':''}"><td>${calcBtnQuitar(uid)}<button class="calc-nm" onclick="calcSel('${uid}')">${calcEsc(calcNom(uid))}</button><div style="margin:3px 0 0 18px;">${calcAccionesFila(uid)}</div></td>
+      <td><input class="calc-in sm" inputmode="decimal" value="${String(v.c.fab).replace('.',',')}" onchange="calcFabTabla('${uid}',this)" aria-label="Porcentaje de FABs de ${calcEsc(calcNom(uid))}"></td>
+      <td class="r">${calcInputMoney(uid,'bruto',pv.bruto)}</td>
+      <td style="text-align:center;"><input type="checkbox" ${pv.fsind?'checked':''} onchange="calcFsindMes('${uid}',this.checked)" aria-label="Retiro de fondo sindical este mes"></td>
+      <td class="r" data-out="${uid}|fijos">${calcMoney(v.fijos)}</td>
+      <td class="r" data-out="${uid}|fabs">${calcMoney(v.fabs)}</td>
+      <td class="r" data-out="${uid}|ss">${calcMoney(v.ss)}</td>
+      <td class="r">${calcInputMoney(uid,'prest',pv.prest)}</td>
+      <td class="r neto${v.neto<0?' neg':''}" data-out="${uid}|neto">${calcMoney(v.neto)}</td>
+      <td class="r" data-out="${uid}|real">${calcMoney(v.real)}</td></tr>`;
+  });
+  h+=`</tbody><tfoot id="calc-foot">${calcFootAsoc()}</tfoot></table></div>`;
+  if(CALC.sel&&uids.includes(CALC.sel)) h+=calcDetAsoc(CALC.sel);
+  else h+=`<div class="calc-nota">Toque el nombre de un asociado para ver su liquidación detallada y copiarla para WhatsApp. Se digita la facturación bruta; el FAB de cada asociado se puede cambiar aquí mismo, y se marca el retiro de fondo sindical solo el mes que aplique (más préstamos u otros descuentos, si los hay); el resto se calcula con los porcentajes de <b>Contratos y parámetros</b>.</div>`;
+  return h;
+}
+function calcLn(l,v,cls,pct){return `<div class="calc-ln ${cls||''}"><span>${l}${pct!=null?`<span class="calc-pct">${calcPctTxt(pct)}</span>`:''}</span><span>${v}</span></div>`;}
+function calcDetAsoc(uid){
+  const a=CALC.cfg.asoc,pv=calcPer()[uid]||{},v=calcAsoc(uid,pv.bruto,pv.prest);
+  let h=`<div class="calc-det" id="calc-det"><h3>${calcEsc(calcNom(uid))}</h3><div class="sub">Asociado · servicios de ${CALC_MES[CALC.m]} ${CALC.y} · proyección</div>`;
+  h+=calcLn('Contribución a la agremiación (facturación bruta)',calcMoney(v.bruto),'tot');
+  h+=a.legalBase==='bruto'?calcLn('Descuentos legalización',calcMoney(v.legal),'ind',a.legal):calcLn(`Descuentos legalización (${calcPctTxt(a.legalFab)} de los FABs)`,calcMoney(v.legal),'ind');
+  h+=calcLn('Fondo social FABs',calcMoney(v.fabs),'ind fab',v.c.fab);
+  if(v.fsind) h+=calcLn('Retiro fondo sindical',calcMoney(v.fsind),'ind',a.fsind);
+  if(v.recre) h+=calcLn('Fondo de recreación',calcMoney(v.recre),'ind',a.recre);
+  h+=calcLn('Administración básica',calcMoney(v.adm),'ind',a.admin);
+  h+=calcLn('Fondo de educación',calcMoney(v.edu),'ind',a.edu);
+  h+=calcLn('Total descuentos',calcMoney(v.ded),'tot');
+  h+=calcLn('Seguridad social'+(v.c.ssModo==='manual'?' (valor fijo)':` (${calcPctTxt(a.ssTasa)} de bruto − FABs)`),calcMoney(v.ss),'ind');
+  h+=calcLn('Retención en la fuente',calcMoney(0),'ind');
+  if(v.prest) h+=calcLn('Préstamos / otros',calcMoney(v.prest),'ind');
+  h+=calcLn('Neto a girar',calcMoney(v.neto),'neto');
+  h+=calcLn('FABs en el fondo social (para legalizar)',calcMoney(v.fabs),'fab');
+  h+=calcLn('Total si legaliza el FAB completo',calcMoney(v.real),'tot');
+  h+=calcBotones(uid);
+  return h;
+}
+
+// ── Pestaña OPS ───────────────────────────────────────────────
+function calcKpisOps(){
+  const s=calcSuma('ops',calcOps);
+  return `<div class="calc-kpis" id="calc-tot">${calcKpi('Facturación bruta',s.bruto)}${calcKpi('Gastos de administración',s.adm)}${calcKpi('Seguridad social',s.ss)}${calcKpi('Retención en la fuente',s.ret)}${calcKpi('Neto girado',s.neto,'neto')}</div>`;
+}
+function calcFootOps(){
+  const s=calcSuma('ops',calcOps);
+  return `<tr><td>Total</td><td></td><td class="r">${calcMoney(s.bruto)}</td><td class="r">${calcMoney(s.adm)}</td><td class="r">${calcMoney(s.ss)}</td><td class="r">${calcMoney(s.ret)}</td><td class="r">${calcMoney(s.prest)}</td><td class="r neto">${calcMoney(s.neto)}</td></tr>`;
+}
+function calcHtmlOps(){
+  const uids=calcLista('ops');
+  if(!uids.length) return calcAgregarBox('ops',true);
+  const o=CALC.cfg.ops,per=calcPer();
+  let h=calcKpisOps()+calcAgregarBox('ops');
+  h+=`<div class="calc-wrap"><table class="calc-tbl calc-resp"><thead><tr><th>Anestesiólogo</th><th>Régimen</th><th class="r">Facturación bruta</th><th class="r">Administración (${calcPctTxt(calcOpsAdmPct())})</th><th class="r">Seg. social</th><th class="r">Retención</th><th class="r">Préstamos / otros</th><th class="r">Neto girado</th></tr></thead><tbody>`;
+  uids.forEach(uid=>{
+    const pv=per[uid]||{},v=calcOps(uid,pv.bruto,pv.prest);
+    h+=`<tr class="${CALC.sel===uid?'sel':''}"><td>${calcBtnQuitar(uid)}<button class="calc-nm" onclick="calcSel('${uid}')">${calcEsc(calcNom(uid))}</button><div style="margin:3px 0 0 18px;">${calcAccionesFila(uid)}</div></td>
+      <td><select class="calc-sel" onchange="calcSetContrato('${uid}','regimen',this.value);calcRender()" aria-label="Régimen tributario de ${calcEsc(calcNom(uid))}">${Object.keys(CALC_REG).map(k=>`<option value="${k}"${v.c.regimen===k?' selected':''}>${CALC_REG[k]}</option>`).join('')}</select><span class="calc-sm">SS ${v.c.ssModo==='manual'?'valor fijo':'calculada · ARL '+v.c.arl}${v.c.regimen==='simple'?' · sin retención':''}</span></td>
+      <td class="r">${calcInputMoney(uid,'bruto',pv.bruto)}</td>
+      <td class="r" data-out="${uid}|adm">${calcMoney(v.adm)}</td>
+      <td class="r" data-out="${uid}|ss">${calcMoney(v.ss)}</td>
+      <td class="r" data-out="${uid}|ret">${calcMoney(v.ret)}</td>
+      <td class="r">${calcInputMoney(uid,'prest',pv.prest)}</td>
+      <td class="r neto${v.neto<0?' neg':''}" data-out="${uid}|neto">${calcMoney(v.neto)}</td></tr>`;
+  });
+  h+=`</tbody><tfoot id="calc-foot">${calcFootOps()}</tfoot></table></div>`;
+  if(CALC.sel&&uids.includes(CALC.sel)) h+=calcDetOps(CALC.sel);
+  else h+=`<div class="calc-nota">Elija el régimen tributario de cada uno en la tabla: <b>Régimen simple (RST)</b> no tiene retención en la fuente; el ordinario usa la tabla del art. 383 o la tarifa del 10 %/11 %. Toque un nombre para ver el detalle de seguridad social y retención; la forma de calcular la seguridad social se define en <b>Contratos y parámetros</b>.</div>`;
+  return h;
+}
+function calcDetOps(uid){
+  const o=CALC.cfg.ops,pv=calcPer()[uid]||{},v=calcOps(uid,pv.bruto,pv.prest);
+  let h=`<div class="calc-det" id="calc-det"><h3>${calcEsc(calcNom(uid))}</h3><div class="sub">Contrato OPS · ${CALC_REG[v.c.regimen]} · servicios de ${CALC_MES[CALC.m]} ${CALC.y} · proyección</div>`;
+  h+=calcLn('Facturación bruta',calcMoney(v.bruto),'tot');
+  h+=calcLn('Gastos de administración',calcMoney(v.adm),'ind',calcOpsAdmPct());
+  if(o.adminModo!=='manual'){const a=CALC.cfg.asoc;
+    h+=calcLn('↳ Legalización',calcMoney(Math.round(v.bruto*a.legal/100)),'ind',a.legal);
+    h+=calcLn('↳ Administración básica',calcMoney(Math.round(v.bruto*a.admin/100)),'ind',a.admin);
+    h+=calcLn('↳ Fondo de educación',calcMoney(Math.round(v.bruto*a.edu/100)),'ind',a.edu);}
+  if(v.c.ssModo==='manual') h+=calcLn('Seguridad social (valor fijo definido por el anestesiólogo)',calcMoney(v.ss),'ind');
+  else{
+    h+=calcLn('Seguridad social',calcMoney(v.ss),'ind');
+    if(v.ssd){
+      h+=calcLn(`↳ IBC (${calcPctTxt(o.ibc)} de ${o.baseRet==='neto'?'bruto − administración':'bruto'}, entre 1 y 25 SMMLV)`,calcMoney(v.ssd.ibc),'ind');
+      h+=calcLn('↳ Salud',calcMoney(v.ssd.salud),'ind',o.salud);
+      h+=calcLn('↳ Pensión',calcMoney(v.ssd.pension),'ind',o.pension);
+      if(v.ssd.fsp) h+=calcLn('↳ Fondo de solidaridad pensional',calcMoney(v.ssd.fsp),'ind',v.ssd.fspR);
+      h+=calcLn('↳ ARL clase '+v.c.arl,calcMoney(v.ssd.arl),'ind',v.ssd.arlP);
+    }
+  }
+  if(v.c.regimen==='simple') h+=calcLn('Retención en la fuente (régimen simple: no aplica)',calcMoney(0),'ind');
+  else if(v.rd){
+    h+=calcLn('Retención en la fuente (tabla art. 383)',calcMoney(v.ret),'ind');
+    h+=calcLn('↳ Base − aportes obligatorios',calcMoney(v.rd.sub),'ind');
+    if(v.rd.ded) h+=calcLn('↳ Otras deducciones',calcMoney(v.rd.ded),'ind');
+    h+=calcLn('↳ Renta exenta 25 % (con topes)',calcMoney(v.rd.ex),'ind');
+    h+=calcLn(`↳ Base gravable (${v.rd.uvt.toFixed(1).replace('.',',')} UVT)`,calcMoney(v.rd.grav),'ind');
+  }else h+=calcLn('Retención en la fuente',calcMoney(v.ret),'ind',v.c.regimen==='ord11'?11:10);
+  if(v.prest) h+=calcLn('Préstamos / otros',calcMoney(v.prest),'ind');
+  h+=calcLn('Neto a girar',calcMoney(v.neto),'neto');
+  h+=`<div class="calc-nota">Estimación. La retención con tabla del art. 383 resta los aportes obligatorios${v.c.ssModo==='manual'?' (con valor fijo se resta el valor completo digitado)':''}, la renta exenta del 25 % y las deducciones indicadas; la cifra final la determina el pagador con los certificados que presente el anestesiólogo.</div>`;
+  h+=calcBotones(uid);
+  return h;
+}
+
+// ── Pestaña Contratos y parámetros ────────────────────────────
+function calcInPct(grupo,campo,val,label){
+  return `<label>${label}<input class="calc-in" inputmode="decimal" value="${String(val).replace('.',',')}" onchange="calcSetParam('${grupo}','${campo}',this.value)"></label>`;
+}
+function calcSetParam(grupo,campo,val){
+  CALC.cfg[grupo][campo]=(campo==='baseRet'||campo==='legalBase'||campo==='adminModo')?val:(campo==='smmlv'||campo==='uvt'?calcNumMoney(val):calcNumPct(val));
+  calcGuardar('config');calcRender();
+}
+function calcRestablecer(grupo){
+  if(!confirm('¿Restablecer los parámetros de '+(grupo==='asoc'?'asociados':'OPS')+' a los valores por defecto?'))return;
+  CALC.cfg[grupo]=Object.assign({},CALC_DEF[grupo]);calcGuardar('config');calcRender();
+}
+function calcCambio(uid,campo,el){
+  let v=el.value;
+  if(campo==='fab') v=Math.max(0,Math.min(100,calcNumPct(v)));
+  else if(campo==='ssValor'||campo==='otrasDed') v=calcNumMoney(v);
+  if(campo==='fab'&&v>40) toast('Ojo: los FABs normalmente no superan el 40 %','info');
+  calcSetContrato(uid,campo,v);calcRender();
+}
+function calcFabTabla(uid,el){
+  let v=Math.max(0,Math.min(100,calcNumPct(el.value)));
+  if(v>40) toast('Ojo: los FABs normalmente no superan el 40 %','info');
+  el.value=String(v).replace('.',',');calcSetContrato(uid,'fab',v);calcRefrescarCeldas();
+}
+function calcFsindMes(uid,on){
+  const per=calcPer();per[uid]=Object.assign({},per[uid]||{},{fsind:!!on});
+  calcGuardar(calcPerKey());calcRefrescarCeldas();
+}
+function calcFilaVisible(n,asig){const f=(CALC.filtro||'').toLowerCase();return f?n.includes(f):(asig||CALC.verTodos);}
+function calcFiltrar(el){CALC.filtro=el.value;
+  document.querySelectorAll('#calc-ctr tbody tr').forEach(tr=>{tr.style.display=calcFilaVisible(tr.dataset.n,tr.dataset.a==='1')?'':'none';});}
+function calcVerTodos(on){CALC.verTodos=!!on;calcRender();}
+function calcHtmlCfg(){
+  const a=CALC.cfg.asoc,o=CALC.cfg.ops;
+  let h=`<div class="panel-box"><div class="panel-hdr"><h3 style="margin:0;">Asociados — porcentajes fijos</h3><button class="btn sm" onclick="calcRestablecer('asoc')">Restablecer</button></div>
+    <div class="calc-grid">
+      <label>Legalización — se calcula sobre<select class="calc-sel" onchange="calcSetParam('asoc','legalBase',this.value)"><option value="fabs"${a.legalBase!=='bruto'?' selected':''}>Los FABs (estimado)</option><option value="bruto"${a.legalBase==='bruto'?' selected':''}>La facturación bruta</option></select></label>
+      ${a.legalBase==='bruto'?calcInPct('asoc','legal',a.legal,'Legalización % del bruto'):calcInPct('asoc','legalFab',a.legalFab,'Legalización % de los FABs')}
+      ${calcInPct('asoc','admin',a.admin,'Administración básica % (fijo)')}
+      ${calcInPct('asoc','edu',a.edu,'Fondo de educación % (fijo)')}
+      ${calcInPct('asoc','fsind',a.fsind,'Retiro fondo sindical % (fijo)')}
+      ${calcInPct('asoc','recre',a.recre,'Fondo de recreación %')}
+      ${calcInPct('asoc','ssTasa',a.ssTasa,'Seg. social % de (bruto − FABs)')}
+    </div>
+    <div class="calc-nota">Calibrado con las liquidaciones de servicios de julio, agosto y septiembre de 2026. La legalización fue siempre el 6,25 % de los FABs (equivale al 2,5 % del bruto con FAB del 40 %); como es el costo de legalizar el FAB, se estima proporcional a él: con FAB menor, la legalización baja. Administración básica 6 % y educación 0,5 % son fijos sobre el bruto. El retiro de fondo sindical (8 % en julio) se aplica solo el mes que se marque en la pestaña Asociados. La seguridad social de agosto y septiembre es el 11,39 % de (bruto − FABs). El FAB de cada asociado se edita abajo o directamente en la tabla.</div></div>`;
+  h+=`<div class="panel-box"><div class="panel-hdr"><h3 style="margin:0;">Contrato OPS — parámetros</h3><button class="btn sm" onclick="calcRestablecer('ops')">Restablecer</button></div>
+    <div class="calc-grid">
+      <label>Gastos de administración<select class="calc-sel" onchange="calcSetParam('ops','adminModo',this.value)"><option value="combinado"${o.adminModo!=='manual'?' selected':''}>Combinado ${calcPctTxt(+((+a.legal)+(+a.admin)+(+a.edu)).toFixed(4))} (legaliz. + adm. + educ.)</option><option value="manual"${o.adminModo==='manual'?' selected':''}>Porcentaje manual</option></select></label>
+      ${o.adminModo==='manual'?calcInPct('ops','admin',o.admin,'Gastos de administración % (manual)'):''}
+      ${calcInPct('ops','ibc',o.ibc,'IBC seg. social % del ingreso')}
+      ${calcInPct('ops','salud',o.salud,'Salud %')}
+      ${calcInPct('ops','pension',o.pension,'Pensión %')}
+      <label>SMMLV<input class="calc-in" inputmode="numeric" value="${calcMil(o.smmlv)}" onchange="calcSetParam('ops','smmlv',this.value)"></label>
+      <label>UVT<input class="calc-in" inputmode="numeric" value="${calcMil(o.uvt)}" onchange="calcSetParam('ops','uvt',this.value)"></label>
+      <label>Base para seg. social y retención<select class="calc-sel" onchange="calcSetParam('ops','baseRet',this.value)"><option value="bruto"${o.baseRet!=='neto'?' selected':''}>Facturación bruta</option><option value="neto"${o.baseRet==='neto'?' selected':''}>Bruto − administración</option></select></label>
+    </div>
+    <div class="calc-nota">Gastos de administración OPS: legalización ${calcPctTxt(a.legal)} + administración básica ${calcPctTxt(a.admin)} + educación ${calcPctTxt(a.edu)} = ${calcPctTxt(calcOpsAdmPct())} del bruto (la estimación de 8,5 % coincide solo si no se incluye educación). Si SEDAR confirma otra cifra, elija "Porcentaje manual". Valores 2026: SMMLV $1.750.905 y UVT $52.374. Régimen simple (RST): no se practica retención. Régimen ordinario: por defecto tabla del art. 383 E.T.; si el anestesiólogo certifica otra tarifa, elija 10 % u 11 %.</div></div>`;
+  const ps=calcPersonas();
+  h+=`<div class="panel-box"><div class="panel-hdr"><h3 style="margin:0;">Contrato de cada anestesiólogo</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><label style="font-size:12px;color:#4e6c8a;display:flex;gap:5px;align-items:center;"><input type="checkbox" ${CALC.verTodos?'checked':''} onchange="calcVerTodos(this.checked)">Ver todos</label><input class="calc-buscar" placeholder="Buscar para agregar…" value="${calcEsc(CALC.filtro)}" oninput="calcFiltrar(this)"></div></div>
+    <div class="calc-wrap" style="border:none;margin:0;"><table class="calc-tbl calc-resp" id="calc-ctr"><thead><tr><th>Anestesiólogo</th><th>Contrato</th><th>FAB %</th><th>Régimen tributario</th><th>Seguridad social</th><th>ARL</th><th>Otras deducciones / mes</th></tr></thead><tbody>`;
+  ps.forEach(p=>{
+    const c=calcContrato(p.id),n=(p.nombre+' '+p.apellidos).toLowerCase(),na='<td class="calc-na" style="color:#c0ccd8;">—</td>';
+    const as=c.tipo==='asociado',op=c.tipo==='ops';
+    h+=`<tr data-n="${calcEsc(n)}" data-a="${c.tipo?1:0}" style="${calcFilaVisible(n,!!c.tipo)?'':'display:none'}"><td>${calcEsc(calcNom(p.id))}<span class="calc-sm">${calcEsc(p.empresa||'')} · ${calcEsc(p.rol||'')}</span></td>
+      <td><select class="calc-sel" onchange="calcCambio('${p.id}','tipo',this)"><option value=""${!c.tipo?' selected':''}>No aplica</option><option value="asociado"${as?' selected':''}>Asociado</option><option value="ops"${op?' selected':''}>OPS</option></select></td>
+      ${as?`<td><input class="calc-in sm" inputmode="decimal" value="${String(c.fab).replace('.',',')}" onchange="calcCambio('${p.id}','fab',this)"></td>`:na}
+      ${op?`<td><select class="calc-sel" onchange="calcCambio('${p.id}','regimen',this)">${Object.keys(CALC_REG).map(k=>`<option value="${k}"${c.regimen===k?' selected':''}>${CALC_REG[k]}</option>`).join('')}</select></td>`:na}
+      ${as||op?`<td><div style="display:flex;gap:6px;align-items:center;"><select class="calc-sel" onchange="calcCambio('${p.id}','ssModo',this)"><option value="auto"${c.ssModo!=='manual'?' selected':''}>Calculada</option><option value="manual"${c.ssModo==='manual'?' selected':''}>Valor fijo</option></select>${c.ssModo==='manual'?`<input class="calc-in" inputmode="numeric" value="${calcMil(c.ssValor)}" placeholder="$ mensual" onchange="calcCambio('${p.id}','ssValor',this)">`:''}</div></td>`:na}
+      ${op&&c.ssModo!=='manual'?`<td><select class="calc-sel" onchange="calcCambio('${p.id}','arl',this)">${Object.keys(CALC_ARL).map(k=>`<option value="${k}"${c.arl===k?' selected':''}>Clase ${k} (${String(CALC_ARL[k]).replace('.',',')} %)</option>`).join('')}</select></td>`:na}
+      ${op&&c.regimen==='ord383'?`<td><input class="calc-in" inputmode="numeric" value="${calcMil(c.otrasDed)}" placeholder="0" title="Dependientes, intereses de vivienda, medicina prepagada, aportes voluntarios/AFC (mensual)" onchange="calcCambio('${p.id}','otrasDed',this)"></td>`:na}
+    </tr>`;
+  });
+  h+=`</tbody></table></div><div class="calc-nota">Aquí aparecen solo los anestesiólogos que ya eligió; marque "Ver todos" o búsquelos para asignarles contrato. Al agregar un asociado su FAB inicia en 40 %; ajústelo según lo que haya declarado. "Calculada" usa la fórmula de los parámetros; "Valor fijo" toma el valor mensual que informe el anestesiólogo según su régimen de seguridad social.</div></div>`;
+  return h;
+}
+
+// ── Traer facturación estimada desde la agenda ────────────────
+async function calcTraerAgenda(){
+  if(!APP.canEdit||!CALC.cfg)return;
+  const y=CALC.y,m=CALC.m;
+  const uids=calcLista('asociado').concat(calcLista('ops'));
+  if(!uids.length){toast('Primero asigne contratos en "Contratos y parámetros"','info');return;}
+  calcEstado('Calculando desde la agenda…');
+  try{await cargarPerfiles();await cargarDispMes(y,m);}catch(e){calcEstado('No se pudo leer la agenda','err');return;}
+  const per=calcPer();
+  const con=uids.filter(u=>(per[u]&&per[u].bruto)>0).length;
+  let reemplazar=false;
+  if(con) reemplazar=confirm(con+' anestesiólogo(s) ya tienen facturación bruta en '+CALC_MES[m]+'.\n\nAceptar = reemplazar con el estimado de la agenda.\nCancelar = llenar solo los que están vacíos.');
+  let n=0,omit=0;
+  uids.forEach(u=>{
+    const p=getP(u);
+    if(!p||esHospRol(p.rol)){omit++;return;}
+    if(!reemplazar&&(per[u]&&per[u].bruto)>0)return;
+    try{const f=calcFacturacion(u,[m],y);per[u]=Object.assign({},per[u]||{},{bruto:Math.round(f.totalPesos||0)});n++;}catch(e){console.error('calcTraerAgenda',u,e);}
+  });
+  calcGuardar(calcPerKey());calcRender();
+  toast(n+' facturación(es) traída(s) de la agenda'+(omit?' · '+omit+' hospitalario(s) se digitan a mano':''),'success');
+}
+
+// ── Copiar liquidación para WhatsApp ──────────────────────────
+function calcCopiar(uid){
+  const pv=calcPer()[uid]||{},c=calcContrato(uid),M=calcMoney,L=[];
+  const per=CALC_MES[CALC.m]+' '+CALC.y;
+  if(c.tipo==='ops'){
+    const o=CALC.cfg.ops,v=calcOps(uid,pv.bruto,pv.prest);
+    L.push('*Proyección de liquidación — OPS*','Servicios de '+per,calcNom(uid),'',
+      'Facturación bruta: '+M(v.bruto),'- Gastos de administración ('+calcPctTxt(calcOpsAdmPct())+'): '+M(v.adm),
+      '- Seguridad social: '+M(v.ss),'- Retención en la fuente ('+CALC_REG[c.regimen]+'): '+M(v.ret));
+    if(v.prest) L.push('- Préstamos / otros: '+M(v.prest));
+    L.push('*Neto a girar: '+M(v.neto)+'*');
+  }else{
+    const a=CALC.cfg.asoc,v=calcAsoc(uid,pv.bruto,pv.prest);
+    L.push('*Proyección de liquidación — Asociado*','Servicios de '+per,calcNom(uid),'',
+      'Facturación bruta: '+M(v.bruto),'- Legalización ('+(a.legalBase==='bruto'?calcPctTxt(a.legal):calcPctTxt(a.legalFab)+' de los FABs')+'): '+M(v.legal),
+      '- Fondo social FABs ('+calcPctTxt(c.fab)+'): '+M(v.fabs));
+    if(v.fsind) L.push('- Retiro fondo sindical ('+calcPctTxt(a.fsind)+'): '+M(v.fsind));
+    if(v.recre) L.push('- Fondo de recreación ('+calcPctTxt(a.recre)+'): '+M(v.recre));
+    L.push('- Administración básica ('+calcPctTxt(a.admin)+'): '+M(v.adm),'- Fondo de educación ('+calcPctTxt(a.edu)+'): '+M(v.edu),
+      '- Seguridad social: '+M(v.ss));
+    if(v.prest) L.push('- Préstamos / otros: '+M(v.prest));
+    L.push('*Neto a girar: '+M(v.neto)+'*','FABs en fondo social: '+M(v.fabs),'Total si legaliza el FAB completo: '+M(v.real));
+  }
+  L.push('','_Valores estimados; la liquidación oficial puede variar._');
+  const txt=L.join('\n');
+  const ok=()=>toast('Liquidación copiada','success');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,()=>calcCopiarAlt(txt,ok));
+  else calcCopiarAlt(txt,ok);
+}
+function calcCopiarAlt(txt,ok){
+  const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');ok();}catch(e){toast('No se pudo copiar','error');}
+  t.remove();
+}
+// ── PDF de la liquidación y envío por WhatsApp (v2.42.0) ──────
+// Mismas líneas para el PDF: [etiqueta, valor, estilo] (estilo: 'tot','ind','neto','fab')
+function calcLineas(uid){
+  const pv=calcPer()[uid]||{},c=calcContrato(uid),P=x=>' ('+calcPctTxt(x)+')',L=[];
+  if(c.tipo==='ops'){
+    const o=CALC.cfg.ops,a=CALC.cfg.asoc,v=calcOps(uid,pv.bruto,pv.prest);
+    L.push(['Facturación bruta',v.bruto,'tot'],['Gastos de administración'+P(calcOpsAdmPct()),v.adm,'ind']);
+    if(o.adminModo!=='manual'){L.push(['   Legalización'+P(a.legal),Math.round(v.bruto*a.legal/100),'sub'],['   Administración básica'+P(a.admin),Math.round(v.bruto*a.admin/100),'sub'],['   Fondo de educación'+P(a.edu),Math.round(v.bruto*a.edu/100),'sub']);}
+    L.push(['Seguridad social'+(c.ssModo==='manual'?' (valor fijo)':''),v.ss,'ind']);
+    if(v.ssd){L.push(['   IBC'+P(o.ibc),v.ssd.ibc,'sub'],['   Salud'+P(o.salud),v.ssd.salud,'sub'],['   Pensión'+P(o.pension),v.ssd.pension,'sub']);
+      if(v.ssd.fsp)L.push(['   Fondo de solidaridad pensional'+P(v.ssd.fspR),v.ssd.fsp,'sub']);L.push(['   ARL clase '+c.arl+P(v.ssd.arlP),v.ssd.arl,'sub']);}
+    L.push(['Retención en la fuente — '+CALC_REG[c.regimen]+(c.regimen==='simple'?' (no aplica)':''),v.ret,'ind']);
+    if(v.prest)L.push(['Préstamos / otros',v.prest,'ind']);
+    L.push(['Neto a girar',v.neto,'neto']);
+    return {tipo:'OPS',L};
+  }
+  const a=CALC.cfg.asoc,v=calcAsoc(uid,pv.bruto,pv.prest);
+  L.push(['Contribución a la agremiación (facturación bruta)',v.bruto,'tot'],
+    ['Descuentos legalización'+(a.legalBase==='bruto'?P(a.legal):' ('+calcPctTxt(a.legalFab)+' de los FABs)'),v.legal,'ind'],
+    ['Fondo social FABs'+P(c.fab),v.fabs,'ind']);
+  if(v.fsind)L.push(['Retiro fondo sindical'+P(a.fsind),v.fsind,'ind']);
+  if(v.recre)L.push(['Fondo de recreación'+P(a.recre),v.recre,'ind']);
+  L.push(['Administración básica'+P(a.admin),v.adm,'ind'],['Fondo de educación'+P(a.edu),v.edu,'ind'],['Total descuentos',v.ded,'tot'],
+    ['Seguridad social'+(c.ssModo==='manual'?' (valor fijo)':''),v.ss,'ind'],['Retención en la fuente',0,'ind']);
+  if(v.prest)L.push(['Préstamos / otros',v.prest,'ind']);
+  L.push(['Neto a girar',v.neto,'neto'],['FABs en el fondo social (para legalizar)',v.fabs,'fab'],['Total si legaliza el FAB completo',v.real,'tot']);
+  return {tipo:'Asociado',L};
+}
+function calcNombreArchivo(uid){
+  const p=getP(uid)||{};const n=((p.nombre||'')+'_'+(p.apellidos||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  return `Liquidacion_${n}_${CALC_MES[CALC.m]}_${CALC.y}.pdf`;
+}
+function calcGenerarPdf(uid){
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF('p','mm','a4');
+  const W=pdf.internal.pageSize.getWidth(),X=18,R=W-18,txt=t=>String(t).replace(/[−–]/g,'-');
+  const p=getP(uid)||{},{tipo,L}=calcLineas(uid);
+  pdf.setFillColor(13,31,53);pdf.rect(0,0,W,26,'F');
+  pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text('Sistema de Gestión de Agendas',X,12);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('Núcleo Colsubsidio Infantil — Proyección de liquidación',X,19);
+  pdf.text(new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}),R,19,{align:'right'});
+  let y=40;pdf.setTextColor(13,31,53);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text(txt((p.nombre||'')+' '+(p.apellidos||'')),X,y);
+  y+=7;pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.setTextColor(78,108,138);
+  pdf.text(txt(`Contrato: ${tipo}${p.empresa?' · '+p.empresa:''} · Servicios de ${CALC_MES[CALC.m]} ${CALC.y}`),X,y);
+  y+=10;pdf.setDrawColor(200,212,224);pdf.line(X,y,R,y);y+=7;
+  L.forEach(([l,v,s])=>{
+    if(y>270){pdf.addPage();y=20;}
+    const big=s==='tot'||s==='neto';
+    if(s==='neto'){pdf.setFillColor(230,245,236);pdf.rect(X-2,y-5.5,R-X+4,9,'F');}
+    pdf.setFont('helvetica',big?'bold':'normal');pdf.setFontSize(s==='sub'?9:(s==='neto'?12:10.5));
+    const col=s==='neto'?[10,106,64]:s==='fab'?[91,58,166]:s==='sub'?[120,140,160]:big?[13,31,53]:[45,74,104];
+    pdf.setTextColor(...col);
+    pdf.text(txt(l),s==='ind'||s==='sub'?X+4:X,y);pdf.text(calcMoney(v),R,y,{align:'right'});
+    y+=s==='sub'?5.5:7;
+    if(s==='tot'){pdf.setDrawColor(225,232,240);pdf.line(X,y-4.5,R,y-4.5);}
+  });
+  y+=6;pdf.setFont('helvetica','italic');pdf.setFontSize(8.5);pdf.setTextColor(120,140,160);
+  const nota=tipo==='OPS'
+    ?'Valores estimados. La seguridad social y la retención definitivas dependen del régimen y de los soportes que presente el anestesiólogo; la liquidación oficial la emite el pagador.'
+    :'Valores estimados con los porcentajes vigentes de la agremiación. La liquidación oficial la emite el pagador y puede variar.';
+  pdf.text(pdf.splitTextToSize(nota,R-X),X,y);
+  return pdf;
+}
+function calcMensajeWa(uid){
+  const p=getP(uid)||{};
+  return `Hola Dr./Dra. ${p.nombre||''}, te comparto la proyección de tu liquidación de ${CALC_MES[CALC.m]} ${CALC.y}. Son valores estimados; cualquier duda me cuentas. — AgendaANS`;
+}
+function calcPdf(uid){
+  if(!window.jspdf){toast('Cargando la librería PDF, intente de nuevo en un momento','info');return;}
+  try{calcGenerarPdf(uid).save(calcNombreArchivo(uid));toast('PDF descargado','success');}
+  catch(e){console.error('calcPdf',e);toast('Error al generar el PDF','error');}
+}
+// Genera el PDF y lo envía: en celular/Mac con "Compartir" se adjunta directo (elija WhatsApp);
+// si no, descarga el PDF y abre el chat de WhatsApp del anestesiólogo con el mensaje listo.
+async function calcPdfWa(uid){
+  if(!window.jspdf){toast('Cargando la librería PDF, intente de nuevo en un momento','info');return;}
+  let pdf;try{pdf=calcGenerarPdf(uid);}catch(e){console.error('calcPdfWa',e);toast('Error al generar el PDF','error');return;}
+  const nombre=calcNombreArchivo(uid),msg=calcMensajeWa(uid);
+  try{
+    const file=new File([pdf.output('blob')],nombre,{type:'application/pdf'});
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],text:msg,title:'Liquidación '+CALC_MES[CALC.m]+' '+CALC.y});
+      return;
+    }
+  }catch(err){if(err&&err.name==='AbortError')return;console.warn('Compartir no disponible, se descarga',err);}
+  pdf.save(nombre);
+  const p=getP(uid)||{},tel=limpiarTelefonoWa(p.telefono);
+  if(!tel){toast('PDF descargado. '+(p.nombre||'')+' no tiene teléfono registrado: agréguelo en Usuarios para abrir su WhatsApp.','info');return;}
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  toast('PDF descargado — adjúntelo en el chat de WhatsApp que se abrió','success');
+}
+function calcAccionesFila(uid){
+  return `<span style="display:inline-flex;gap:5px;"><button class="btn sm calc-pdf" onclick="calcPdf('${uid}')" title="Descargar el PDF de la liquidación" aria-label="Descargar PDF de ${calcEsc(calcNom(uid))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>PDF</button><button class="btn sm calc-wa" onclick="calcPdfWa('${uid}')" title="Enviar el PDF por WhatsApp" aria-label="Enviar por WhatsApp a ${calcEsc(calcNom(uid))}"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</button></span>`;
+}
+function calcBotones(uid){
+  return `<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn sm calc-pdf" onclick="calcPdf('${uid}')">Descargar PDF</button><button class="btn sm calc-wa" onclick="calcPdfWa('${uid}')">Enviar por WhatsApp</button><button class="btn sm" onclick="calcCopiar('${uid}')">Copiar texto</button><button class="btn sm" onclick="calcSel('${uid}')">Cerrar</button></div></div>`;
 }
 
 // ══════════════════════════════════════════════════════════════
